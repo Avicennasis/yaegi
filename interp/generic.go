@@ -22,7 +22,7 @@ func genAST(sc *scope, root *node, types []*itype) (*node, bool, error) {
 		sname = root.child[1].ident + "["
 	}
 
-	// Input type parameters must be resolved prior AST generation, as compilation
+	// Input type parameters must be resolved prior to AST generation, as compilation
 	// of generated AST may occur in a different scope.
 	for _, t := range types {
 		sname += t.id() + ","
@@ -166,7 +166,7 @@ func genAST(sc *scope, root *node, types []*itype) (*node, bool, error) {
 		r.child[0].ident = tname
 	}
 	if rtname != "" {
-		// Replace method receiver type by synthetized ident.
+		// Replace method receiver type by synthesized ident.
 		nod := r.child[0].child[0].child[1]
 		if recvrPtr {
 			nod = nod.child[0]

@@ -64,7 +64,7 @@ type symbol struct {
 //
 // scopes are organized in a stack fashion: a first scope (universe) is created
 // once at global level, and for each block (package, func, for, etc...), a new
-// scope is pushed at entry, and poped at exit.
+// scope is pushed at entry, and popped at exit.
 //
 // Nested scopes with the same level value use the same frame: it allows to have
 // exactly one frame per function, with a fixed position for each variable (named
